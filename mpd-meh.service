@@ -1,0 +1,19 @@
+[Unit]
+Description=mpd-meh watcher (skip tracks with mehd sticker)
+# uncomment if you want mpd-meh to wait for your local MPD instance
+# Wants=mpd.service
+# After=mpd.service
+After=network.target sound.target
+
+[Service]
+Type=simple
+# wherever u placed the binary, I did in ~/.local/.bin
+ExecStart=%h/.local/bin/mpd-meh watch -v
+# otherwise, uncomment and point to your install dir:
+# WorkingDirectory=%h/scripts/go/mpd-meh
+# ExecStart=%h/scripts/go/mpd-meh/mpd-meh watch
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
